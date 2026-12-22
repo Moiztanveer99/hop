@@ -4,23 +4,25 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 window.esc = esc;
 window.waLink = (msg = 'Hi HOP, I want to grow my brand.') =>
   window.WHATSAPP ? `https://wa.me/${window.WHATSAPP}?text=${encodeURIComponent(msg)}` : window.INSTAGRAM;
-window.logoHTML = (c, lg) => `<div class="logo${lg ? ' lg' : ''}"><img src="assets/clients/${c.slug}.png" alt="${esc(c.name)} logo" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(c.name[0])}'}))"></div>`;
+window.logoHTML = (c, lg) => `<div class="logo${lg ? ' lg' : ''}"><img src="assets/clients/${c.slug}.jpg" alt="${esc(c.name)} logo" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(c.name[0])}'}))"></div>`;
 
-const links = [['index.html','Home','home'],['work.html','Work','work'],['services.html','Services','services'],['about.html','About','about'],['contact.html','Contact','contact']];
+const links = [['index.html','Home','home'],['work.html','Work','work'],['influencers.html','Influencers','influencers'],['services.html','Services','services'],['about.html','About','about'],['contact.html','Contact','contact']];
 document.body.insertAdjacentHTML('afterbegin', `<header class="top"><div class="in">
   <a href="index.html" aria-label="HOP Marketing Agency home"><img src="assets/hop-logo-white.png" alt="HOP Marketing Agency"></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">${links.map(([h,t,p]) => `<a href="${h}"${p === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <a class="btn" href="contact.html">Start a project</a></div></header>`);
 
+const WA_DISPLAY = window.WHATSAPP ? '+' + window.WHATSAPP.replace(/^(\d{2})(\d{3})(\d+)$/, '$1 $2 $3') : '';
 document.body.insertAdjacentHTML('beforeend', `<footer class="foot band"><div class="in">
   <div class="cols">
-    <div><img src="assets/hop-logo-white.png" alt="HOP Marketing Agency"><p>Marketing and PR for brands that want to be talked about. Based in Karachi.</p></div>
-    <div><h4>Pages</h4>${links.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-    <div><h4>Work</h4>${window.CASES.slice(0,5).map(c => `<a href="case.html?c=${c.slug}">${esc(c.name)}</a>`).join('')}</div>
-    <div><h4>Contact</h4><a href="${window.waLink()}" target="_blank" rel="noopener">WhatsApp</a><a href="${window.INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></div>
+    <div><img src="assets/hop-logo-white.png" alt="HOP Marketing Agency"><p>Marketing and PR agency for brands that want to be talked about. Content, social media, Meta ads and a 1,000+ creator network.</p>
+      <div class="soc"><a href="${window.INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="${window.waLink()}" target="_blank" rel="noopener">WhatsApp</a></div></div>
+    <div><h4>Agency</h4>${links.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+    <div><h4>Services</h4><a href="services.html">Social media management</a><a href="services.html">Content production</a><a href="services.html">Meta ads</a><a href="influencers.html">Influencer marketing</a><a href="services.html">Brand launches</a></div>
+    <div><h4>Get in touch</h4><a href="${window.waLink()}" target="_blank" rel="noopener">${WA_DISPLAY || 'WhatsApp'}</a><a href="${window.waLink('Hi HOP, I want to book an influencer.')}" target="_blank" rel="noopener">Book an influencer</a><a href="contact.html">Start a project</a><span>Karachi, Pakistan</span></div>
   </div>
-  <div class="base"><span>© ${new Date().getFullYear()} HOP Marketing & PR Agency</span><span>Karachi, Pakistan</span></div></div></footer>
+  <div class="base"><span>© ${new Date().getFullYear()} HOP Marketing & PR Agency. All rights reserved.</span><span>21+ brands · 1,000+ creators</span></div></div></footer>
   <a class="wa" href="${window.waLink()}" target="_blank" rel="noopener" aria-label="Chat with HOP on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg></a>`);
 
 const btn = document.querySelector('.menu'), nav = document.getElementById('nav');
@@ -32,17 +34,25 @@ window.workCards = list => list.map(c => `<a class="work reveal" href="case.html
   <div class="num">${esc(c.hero[0])}</div><p class="nl">${esc(c.hero[1])}</p>
   <div class="bottom"></div></a>`).join('');
 
-window.marquee = el => { const s = window.CASES.map(c => `<span>${esc(c.name)}</span>`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
+window.marquee = el => { const s = window.BRANDS.map(([slug, n]) => `<img class="bl" src="assets/clients/${slug}.jpg" alt="${esc(n)}" loading="lazy">`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
 
 
-// Campaign highlight tiles: real images from assets/work/<slug>/, else a branded placeholder tile.
-window.campTiles = (max = 12) => {
-  const tiles = [];
-  for (const c of window.CASES) {
-    if (c.images.length) c.images.forEach(f => tiles.push(`<a class="camp reveal" href="case.html?c=${c.slug}"><img loading="lazy" src="assets/work/${c.slug}/${esc(f)}" alt="${esc(c.name)} campaign"><div class="cap">${esc(c.name)}</div></a>`));
-    else tiles.push(`<a class="camp reveal" href="case.html?c=${c.slug}" style="--r:${['4/5','1/1','3/4'][tiles.length % 3]}"><div class="ph"><div><b>${esc(c.name)}</b><div style="opacity:.7;font-size:14px;margin-top:6px">${esc(c.industry)}</div></div></div></a>`);
-  }
-  return tiles.slice(0, max).join('');
+window.creatorCards = list => list.map((h, i) => `<a class="pc reveal" href="${window.waLink(`Hi HOP, I want to book @${h} for a collaboration.`)}" target="_blank" rel="noopener" style="--h:${(i * 37) % 360}">
+  <span class="pc-av">${esc(h.replace(/[^a-z]/gi, '')[0].toUpperCase())}</span>
+  <span class="pc-hd">@${esc(h)}</span><span class="pc-sub">Instagram creator · Karachi</span>
+  <span class="pc-btn">Book now</span></a>`).join('');
+window.brandGrid = () => window.BRANDS.map(([s, n]) => `<div class="bg-item reveal"><img src="assets/clients/${s}.jpg" alt="${esc(n)}" loading="lazy"><span>${esc(n)}</span></div>`).join('');
+
+// Brand tiles: campaign images if listed in data.js, plus one logo tile per brand.
+// Brands with a case study link to it; the rest are static (not clickable). max = show only the first N (case-study brands first).
+window.campTiles = max => {
+  const caseOf = s => window.CASES.find(c => c.slug === s), tiles = [];
+  for (const c of window.CASES) c.images.forEach(f => tiles.push(`<a class="camp reveal" href="case.html?c=${c.slug}"><img loading="lazy" src="assets/work/${c.slug}/${esc(f)}" alt="${esc(c.name)} campaign"><div class="cap">${esc(c.name)}</div></a>`));
+  const brands = max ? [...window.BRANDS].sort((a, b) => !caseOf(a[0]) - !caseOf(b[0])) : window.BRANDS;
+  brands.forEach(([s, n]) => { const c = caseOf(s);
+    const inner = `<img loading="lazy" src="assets/clients/${s}.jpg" alt="${esc(n)} logo"><div class="cap"><b>${esc(n)}</b>${c ? `<span>${esc(c.hero[0])} ${esc(c.hero[1])}</span><span class="go">View case study &rarr;</span>` : ''}</div>`;
+    tiles.push(c ? `<a class="camp lt reveal" href="case.html?c=${s}">${inner}</a>` : `<div class="camp lt static reveal">${inner}</div>`); });
+  return tiles.slice(0, max || tiles.length).join('');
 };
 
 window.caseRows = list => list.map((c, i) => `<a class="crow reveal" href="case.html?c=${c.slug}">

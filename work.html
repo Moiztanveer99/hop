@@ -26,6 +26,11 @@
   <div class="tabs" id="tabs" role="group" aria-label="Filter by industry"></div>
   <div class="works" id="works"></div>
 </div></section>
+<section class="band" id="brands"><div class="in">
+  <div class="center" style="margin-bottom:48px"><span class="kicker">Our clients</span><h2 class="h-l reveal">Brands we've worked with.</h2><p class="lead" style="margin:16px auto 0">Tap a brand with a case study to see the full story.</p></div>
+  <div class="camps" id="all"></div>
+  <div class="more-banner reveal"><h3><span class="gold">And many more&hellip;</span></h3><p>Plus many more brands we've worked with across food, fashion, beauty, travel and retail.</p><a class="btn arrow" id="wa-more" target="_blank" rel="noopener">Become one of them </a></div>
+</div></section>
 <section class="band dark"><div class="in" style="text-align:center">
   <h2 class="h-l reveal">Let's make your brand<br><em class="y">the one people talk about.</em></h2>
   <p class="lead reveal" style="margin:22px auto 34px">Tell us where you are and where you want to be. We'll come back with a plan.</p>
@@ -39,6 +44,8 @@ const show=v=>{grid.innerHTML=workCards(v==='All'?CASES:CASES.filter(c=>c.indust
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));};
 tabs.innerHTML=inds.map(v=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});show('All');
-marquee(document.getElementById('mq'));}</script>
+marquee(document.getElementById('mq'));
+document.getElementById('all').innerHTML=campTiles();
+document.getElementById('wa-more').href=waLink('Hi HOP, I want to grow my brand with you.');}</script>
 </body>
 </html>
