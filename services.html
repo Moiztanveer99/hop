@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | HOP Marketing Agency</title>
+<meta name="description" content="Social media management, content production, Meta ads, influencer and PR campaigns, brand launches and branding from HOP Marketing Agency, Karachi.">
+<meta property="og:title" content="Services | HOP Marketing Agency">
+<meta property="og:description" content="Social media management, content production, Meta ads, influencer and PR campaigns, brand launches and branding from HOP Marketing Agency, Karachi.">
+<meta property="og:image" content="assets/hop-logo.png">
+<link rel="icon" href="assets/hop-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="services">
+
+<section class="band deep"><div class="in">
+  <span class="kicker">Services</span>
+  <h1 class="h-xl">One team.<br><em class="y">Every channel.</em></h1>
+  <p class="lead" style="margin-top:28px">Hire us for one service or the whole growth engine. Either way, you get a team that shoots, posts, advertises and reports.</p>
+</div></section>
+<section class="band"><div class="in" id="svcs"></div></section>
+<section class="band dark"><div class="in split">
+  <div><span class="kicker">How we work</span><h2 class="h-l">From first call to first results.</h2></div>
+  <ol class="steps"><li class="reveal"><div><h3>Listen</h3><p>We learn your business, your customers and what growth actually means for you.</p></div></li><li class="reveal"><div><h3>Plan</h3><p>A clear monthly plan: content themes, shoots, campaigns and the numbers we'll track.</p></div></li><li class="reveal"><div><h3>Create</h3><p>Our team shoots, edits and writes everything, so your feed always looks its best.</p></div></li><li class="reveal"><div><h3>Grow</h3><p>We run the ads, manage the community and report back with results every month.</p></div></li></ol>
+</div></section>
+<section class="band dark"><div class="in" style="text-align:center">
+  <h2 class="h-l reveal">Let's make your brand<br><em class="y">the one people talk about.</em></h2>
+  <p class="lead reveal" style="margin:22px auto 34px">Tell us where you are and where you want to be. We'll come back with a plan.</p>
+  <div class="btns reveal" style="justify-content:center"><a class="btn arrow" href="contact.html">Start a project </a><a class="btn ghost" href="work.html">See our work</a></div>
+</div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>{
+const S=[["Social media management", "We run your Instagram, Facebook and TikTok end to end: strategy, calendars, captions, posting and replies.", ["Content strategy", "Monthly calendars", "Community management", "Monthly reports"]], ["Content production", "Photo and video shoots that make people stop scrolling, from product close-ups to trend-led reels.", ["Product & food photography", "In-store shoots", "Reels & short-form", "Cinematic video"]], ["Performance marketing", "Meta ads that bring real customers: WhatsApp chats, leads, website sales and local footfall.", ["WhatsApp & lead ads", "Sales & traffic campaigns", "Hyper-local targeting", "Weekly optimisation"]], ["Influencer & PR", "Creators, bloggers and events that put your brand in front of audiences who already trust them.", ["Influencer collaborations", "Blogger campaigns", "Launch events", "Mall & brand activations"]], ["Brand launches", "Taking new brands from nothing to noticed: setup, teasers and a launch month built for momentum.", ["Meta Business setup", "Google Business Profile", "Teaser campaigns", "Launch-day hype"]], ["Branding & reputation", "The details that make a brand look established: identity, profiles, reviews and LinkedIn.", ["Logo & identity", "Profile clean-ups", "Google & Facebook reviews", "LinkedIn management"]]];
+document.getElementById('svcs').innerHTML=S.map(([h,p,l],k)=>`<div class="split reveal" style="padding:48px 0;border-top:1px solid var(--line)">
+  <div><span class="kicker">0${k+1}</span><h2 class="h-m">${h}</h2></div>
+  <div><p class="lead" style="margin-top:0">${p}</p><ul class="chips" style="margin-top:22px;color:var(--green)">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');}</script>
+</body>
+</html>

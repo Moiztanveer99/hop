@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | HOP Marketing Agency</title>
+<meta name="description" content="Start a project with HOP Marketing Agency, Karachi. Message us on WhatsApp or Instagram.">
+<meta property="og:title" content="Contact | HOP Marketing Agency">
+<meta property="og:description" content="Start a project with HOP Marketing Agency, Karachi. Message us on WhatsApp or Instagram.">
+<meta property="og:image" content="assets/hop-logo.png">
+<link rel="icon" href="assets/hop-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="contact">
+
+<section class="band deep"><div class="in split">
+  <div>
+    <span class="kicker">Contact</span>
+    <h1 class="h-l">Let's talk about<br><em class="y">your brand.</em></h1>
+    <p class="lead" style="margin-top:24px">Fill this in and it opens a WhatsApp chat with your details ready to send. We usually reply the same day.</p>
+    <div class="btns" style="margin-top:32px"><a class="btn ghost" id="ig" target="_blank" rel="noopener">Message on Instagram</a></div>
+  </div>
+  <form id="f" class="card" style="color:var(--ink);background:#fff">
+    <label>Your name<input id="n" required autocomplete="name"></label>
+    <label>Business name<input id="b" required autocomplete="organization"></label>
+    <label>What do you need?<select id="s"><option>Social media management</option><option>Content production</option><option>Meta ads</option><option>Influencer & PR</option><option>Brand launch</option><option>Everything</option></select></label>
+    <label>Tell us a bit more<textarea id="m"></textarea></label>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+    <p id="note" style="margin:0;font-size:14px;color:var(--soft)" hidden>WhatsApp isn't set up yet, so this opens our Instagram instead.</p>
+  </form>
+</div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>{
+document.getElementById('ig').href=INSTAGRAM;
+document.getElementById('note').hidden=!!WHATSAPP;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  location.href=waLink(`Hi HOP, I'm ${v('n')} from ${v('b')}. I'm interested in: ${v('s')}.${v('m')?' '+v('m'):''}`);});}</script>
+</body>
+</html>

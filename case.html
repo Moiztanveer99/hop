@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study | HOP Marketing Agency</title>
+<meta name="description" content="A HOP Marketing Agency case study: the challenge, what we did and the results.">
+<meta property="og:title" content="Case Study | HOP Marketing Agency">
+<meta property="og:description" content="A HOP Marketing Agency case study: the challenge, what we did and the results.">
+<meta property="og:image" content="assets/hop-logo.png">
+<link rel="icon" href="assets/hop-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="work">
+
+<main id="case"></main>
+<section class="band dark"><div class="in" style="text-align:center">
+  <h2 class="h-l reveal">Let's make your brand<br><em class="y">the one people talk about.</em></h2>
+  <p class="lead reveal" style="margin:22px auto 34px">Tell us where you are and where you want to be. We'll come back with a plan.</p>
+  <div class="btns reveal" style="justify-content:center"><a class="btn arrow" href="contact.html">Start a project </a><a class="btn ghost" href="work.html">See our work</a></div>
+</div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>{
+const slug=new URLSearchParams(location.search).get('c');
+const i=Math.max(0,CASES.findIndex(c=>c.slug===slug)), c=CASES[i], n=CASES[(i+1)%CASES.length];
+document.title=c.name+' | Case Study | HOP Marketing Agency';
+document.getElementById('case').innerHTML=`
+<section class="band deep"><div class="in">
+  <a href="work.html" style="text-decoration:none;opacity:.7;font-weight:600">&larr; All work</a>
+  <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:36px 0 28px">${logoHTML(c,1)}<div><span class="kicker" style="margin:0">${esc(c.tag)} · ${esc(c.place)}</span><div style="opacity:.7">${esc(c.when)}</div></div></div>
+  <h1 class="h-l" style="max-width:980px">${esc(c.name)}</h1>
+  <p class="lead" style="margin-top:22px">${esc(c.summary)}</p>
+  <div class="split" style="margin-top:56px;align-items:end">
+    <div><div class="num" style="font-size:clamp(72px,11vw,150px)">${esc(c.hero[0])}</div><div style="opacity:.8;font-size:18px">${esc(c.hero[1])}</div></div>
+    <ul class="chips">${c.services.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  </div>
+</div></section>
+<section class="band"><div class="in split">
+  <div><span class="kicker">The challenge</span><h2 class="h-m">${esc(c.challenge)}</h2></div>
+  <div><span class="kicker">What we did</span><ol class="steps">${c.approach.map(a=>`<li><div><p style="color:var(--ink);font-size:18px">${esc(a)}</p></div></li>`).join('')}</ol></div>
+</div></section>
+<section class="band cream"><div class="in">
+  <span class="kicker">The results</span><h2 class="h-l" style="margin-bottom:56px">What changed.</h2>
+  <div class="res">${c.results.map(([b,s])=>`<div><div class="num">${esc(b)}</div><span>${esc(s)}</span></div>`).join('')}</div>
+</div></section>
+<section class="band"><div class="in"><p class="quote">${esc(c.highlight)}</p></div></section>
+<section class="band cream" style="padding-block:48px"><div class="in"><a class="next" href="case.html?c=${n.slug}"><span><span class="kicker" style="margin:0">Next case study</span><span class="h-m" style="display:block">${esc(n.name)}</span></span><span class="btn arrow">View </span></a></div></section>`;}</script>
+</body>
+</html>
