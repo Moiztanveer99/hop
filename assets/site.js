@@ -37,12 +37,10 @@ window.workCards = list => list.map(c => `<a class="work reveal" href="case.html
 window.marquee = el => { const s = window.BRANDS.map(([slug, n]) => `<img class="bl" src="assets/clients/${slug}.jpg" alt="${esc(n)}" loading="lazy">`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
 
 
-// Creator photo: assets/creators/<handle>.jpg if present, else the public Instagram avatar via unavatar.io, else the initial.
-window.avFail = img => { if (!img.dataset.tried) { img.dataset.tried = 1; img.src = `https://unavatar.io/instagram/${img.dataset.h}?fallback=false`; } else img.remove(); };
+// Creator photo: assets/creators/<handle>.jpg (falls back to the initial if missing).
 window.creatorCards = list => list.map((h, i) => `<a class="pc reveal" href="${window.waLink(`Hi HOP, I want to book @${h} for a collaboration.`)}" target="_blank" rel="noopener" style="--h:${(i * 37) % 360}">
-  <span class="pc-av">${esc(h.replace(/[^a-z]/gi, '')[0].toUpperCase())}<img loading="lazy" src="assets/creators/${encodeURIComponent(h)}.jpg" data-h="${encodeURIComponent(h)}" alt="" onerror="avFail(this)"></span>
-  <span class="pc-hd">@${esc(h)}</span><span class="pc-sub">Instagram creator · Karachi</span>
-  <span class="pc-btn">Book now</span></a>`).join('');
+  <span class="pc-ph"><b>${esc(h.replace(/[^a-z]/gi, '')[0].toUpperCase())}</b><img loading="lazy" src="assets/creators/${encodeURIComponent(h)}.jpg" alt="@${esc(h)}" onerror="this.remove()"></span>
+  <span class="pc-body"><span class="pc-hd">@${esc(h)}</span><span class="pc-sub">Instagram creator · Karachi</span><span class="pc-btn">Book now</span></span></a>`).join('');
 window.brandGrid = () => window.BRANDS.map(([s, n]) => `<div class="bg-item reveal"><img src="assets/clients/${s}.jpg" alt="${esc(n)}" loading="lazy"><span>${esc(n)}</span></div>`).join('');
 
 // Brand tiles: campaign images if listed in data.js, plus one logo tile per brand.

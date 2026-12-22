@@ -280,3 +280,14 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 @media(max-width:600px){.feat{gap:12px}.fc{border-radius:18px}.fc-b{padding:12px 12px 14px}.fc h3{font-size:16px;margin-bottom:8px}.fc-n{font-size:28px}.fc p{font-size:12px;margin-bottom:10px}.fc .go{font-size:12px}
   .svcs{grid-template-columns:1fr;gap:14px}.sc{padding:22px}.sc-top{margin-bottom:16px}.sc h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.fc,.sc{transition:none}}
+
+/* v8: photo creator cards */
+.pc{padding:0;gap:0;align-items:stretch;text-align:left}
+.pc-ph{position:relative;display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(135deg,#f7dc8e,#c9973a);overflow:hidden}
+.pc-ph b{font-family:'Playfair Display',serif;font-weight:600;font-size:56px;color:var(--deep)}
+.pc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .pc-ph img{transform:scale(1.06)}
+.pc-body{display:flex;flex-direction:column;gap:4px;padding:16px 16px 18px}
+.pc-btn{align-self:flex-start;margin-top:12px}
+@media(max-width:600px){.pc{padding:0}.pc-body{padding:12px 12px 14px}.pc-hd{font-size:13px}.pc-btn{padding:8px 14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.pc-ph img{transition:none}}
