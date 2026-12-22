@@ -37,8 +37,10 @@ window.workCards = list => list.map(c => `<a class="work reveal" href="case.html
 window.marquee = el => { const s = window.BRANDS.map(([slug, n]) => `<img class="bl" src="assets/clients/${slug}.jpg" alt="${esc(n)}" loading="lazy">`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
 
 
+// Creator photo: assets/creators/<handle>.jpg if present, else the public Instagram avatar via unavatar.io, else the initial.
+window.avFail = img => { if (!img.dataset.tried) { img.dataset.tried = 1; img.src = `https://unavatar.io/instagram/${img.dataset.h}?fallback=false`; } else img.remove(); };
 window.creatorCards = list => list.map((h, i) => `<a class="pc reveal" href="${window.waLink(`Hi HOP, I want to book @${h} for a collaboration.`)}" target="_blank" rel="noopener" style="--h:${(i * 37) % 360}">
-  <span class="pc-av">${esc(h.replace(/[^a-z]/gi, '')[0].toUpperCase())}</span>
+  <span class="pc-av">${esc(h.replace(/[^a-z]/gi, '')[0].toUpperCase())}<img loading="lazy" src="assets/creators/${encodeURIComponent(h)}.jpg" data-h="${encodeURIComponent(h)}" alt="" onerror="avFail(this)"></span>
   <span class="pc-hd">@${esc(h)}</span><span class="pc-sub">Instagram creator · Karachi</span>
   <span class="pc-btn">Book now</span></a>`).join('');
 window.brandGrid = () => window.BRANDS.map(([s, n]) => `<div class="bg-item reveal"><img src="assets/clients/${s}.jpg" alt="${esc(n)}" loading="lazy"><span>${esc(n)}</span></div>`).join('');
@@ -54,6 +56,24 @@ window.campTiles = max => {
     tiles.push(c ? `<a class="camp lt reveal" href="case.html?c=${s}">${inner}</a>` : `<div class="camp lt static reveal">${inner}</div>`); });
   return tiles.slice(0, max || tiles.length).join('');
 };
+
+// Featured work cards (home): logo, headline result, link to the case study.
+window.featCards = list => list.map(c => `<a class="fc reveal" href="case.html?c=${c.slug}">
+  <img loading="lazy" src="assets/clients/${c.slug}.jpg" alt="${esc(c.name)} logo">
+  <div class="fc-b"><span class="fc-t">${esc(c.tag)}</span><h3>${esc(c.name)}</h3>
+  <div class="fc-n">${esc(c.hero[0])}</div><p>${esc(c.hero[1])}</p><span class="go">View case study &rarr;</span></div></a>`).join('');
+
+// Service cards (home): icon, number, title, text, what's included.
+const ICONS = [
+  '<path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/>',
+  '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  '<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+  '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M15 14.5c2.6 0 4.6 1.4 5 4.5"/>',
+  '<path d="M12 3c3 2 5 5.5 5 9l-2 4H9l-2-4c0-3.5 2-7 5-9z"/><circle cx="12" cy="10" r="1.8"/><path d="M9 16l-2 4M15 16l2 4"/>',
+  '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>'];
+window.serviceCards = list => list.map(([h, p, l], k) => `<a class="sc reveal" href="services.html">
+  <div class="sc-top"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k % ICONS.length]}</svg></span><span class="sc-no">0${k + 1}</span></div>
+  <h3>${h}</h3><p>${p}</p><ul>${l.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul><span class="go">Learn more &rarr;</span></a>`).join('');
 
 window.caseRows = list => list.map((c, i) => `<a class="crow reveal" href="case.html?c=${c.slug}">
   <span class="i">${String(i + 1).padStart(2, '0')}</span>

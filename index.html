@@ -39,23 +39,17 @@
     <div><span class="kicker">What we do</span><h2 class="h-l reveal">Everything your brand needs to grow online.</h2></div>
     <p class="lead reveal" style="align-self:end">From the first shoot to the hundredth WhatsApp enquiry, one team handles it all, so nothing gets lost between agencies.</p>
   </div>
-  <div class="grid" id="svc" style="margin-top:56px"></div>
+  <div class="svcs" id="svc" style="margin-top:56px"></div>
   <div style="margin-top:36px"><a class="btn ghost arrow" href="services.html">All services </a></div>
-</div></section>
-
-<section class="band cream"><div class="in">
-  <div style="text-align:center;margin-bottom:56px"><span class="kicker">Campaign highlights</span><h2 class="h-l reveal">Work that stops the scroll.</h2></div>
-  <div class="camps" id="camps"></div>
-  <div class="center" style="margin-top:36px"><a class="btn arrow" href="work.html#brands">See more brands </a></div>
 </div></section>
 
 <section class="band deep"><div class="in">
   <div class="split" style="margin-bottom:40px">
-    <div><span class="kicker">Case studies</span><h2 class="h-l reveal">Results, <span class="gold">not just reach.</span></h2></div>
-    <p class="lead reveal" style="align-self:end">The brands we've launched and grown, and what changed for them.</p>
+    <div><span class="kicker">Our work</span><h2 class="h-l reveal">Results, <span class="gold">not just reach.</span></h2></div>
+    <p class="lead reveal" style="align-self:end">A few of the brands we've launched and grown. 21+ brands and counting.</p>
   </div>
-  <div class="cases-list" id="rows"></div>
-  <div style="margin-top:40px"><a class="btn arrow" href="work.html">All case studies </a></div>
+  <div class="feat" id="feat"></div>
+  <div class="btns" style="margin-top:36px"><a class="btn arrow" href="work.html">See all work </a><a class="btn ghost" href="work.html#brands">All 21+ brands</a></div>
 </div></section>
 
 <section class="band deep gridbg"><div class="in">
@@ -84,10 +78,9 @@
 <script src="assets/site.js"></script>
 <script>{
 const S=[["Social media management", "We run your Instagram, Facebook and TikTok end to end: strategy, calendars, captions, posting and replies.", ["Content strategy", "Monthly calendars", "Community management", "Monthly reports"]], ["Content production", "Photo and video shoots that make people stop scrolling, from product close-ups to trend-led reels.", ["Product & food photography", "In-store shoots", "Reels & short-form", "Cinematic video"]], ["Performance marketing", "Meta ads that bring real customers: WhatsApp chats, leads, website sales and local footfall.", ["WhatsApp & lead ads", "Sales & traffic campaigns", "Hyper-local targeting", "Weekly optimisation"]], ["Influencer & PR", "Creators, bloggers and events that put your brand in front of audiences who already trust them.", ["Influencer collaborations", "Blogger campaigns", "Launch events", "Mall & brand activations"]], ["Brand launches", "Taking new brands from nothing to noticed: setup, teasers and a launch month built for momentum.", ["Meta Business setup", "Google Business Profile", "Teaser campaigns", "Launch-day hype"]], ["Branding & reputation", "The details that make a brand look established: identity, profiles, reviews and LinkedIn.", ["Logo & identity", "Profile clean-ups", "Google & Facebook reviews", "LinkedIn management"]]];
-document.getElementById('svc').innerHTML=S.map(([h,p])=>`<div class="card reveal"><h3>${h}</h3><p>${p}</p></div>`).join('');
-document.getElementById('camps').innerHTML=campTiles(8);
-document.getElementById('rows').innerHTML=caseRows(CASES);
-document.getElementById('crs').innerHTML=creatorCards(CREATORS.slice(0,10));
+document.getElementById('svc').innerHTML=serviceCards(S);
+document.getElementById('feat').innerHTML=featCards(CASES.slice(0,4));
+document.getElementById('crs').innerHTML=creatorCards(CREATORS.slice(0,4));
 marquee(document.getElementById('mq'));}</script>
 </body>
 </html>
