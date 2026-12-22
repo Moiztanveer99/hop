@@ -11,18 +11,21 @@
 <link rel="icon" href="assets/hop-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="work">
 
-<section class="band deep"><div class="in">
+<section class="band deep gridbg"><div class="in">
   <span class="kicker">Case studies</span>
-  <h1 class="h-xl">Brands we've<br><em class="y">helped grow.</em></h1>
+  <h1 class="h-xl">Brands we've<br><span class="gold">helped grow.</span></h1>
   <p class="lead" style="margin-top:28px">Every number here comes from our clients' own Instagram, Facebook and Meta Ads accounts, rounded.</p>
 </div></section>
 <section class="marquee" id="mq" aria-label="Brands we've worked with"></section>
-<section class="band cream"><div class="in"><div class="works" id="works"></div></div></section>
+<section class="band cream"><div class="in">
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by industry"></div>
+  <div class="works" id="works"></div>
+</div></section>
 <section class="band dark"><div class="in" style="text-align:center">
   <h2 class="h-l reveal">Let's make your brand<br><em class="y">the one people talk about.</em></h2>
   <p class="lead reveal" style="margin:22px auto 34px">Tell us where you are and where you want to be. We'll come back with a plan.</p>
@@ -31,7 +34,11 @@
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script>{
-document.getElementById('works').innerHTML=workCards(CASES);
+const inds=['All',...new Set(CASES.map(c=>c.industry))], tabs=document.getElementById('tabs'), grid=document.getElementById('works');
+const show=v=>{grid.innerHTML=workCards(v==='All'?CASES:CASES.filter(c=>c.industry===v));grid.querySelectorAll('.reveal').forEach(e=>e.classList.add('on'));
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));};
+tabs.innerHTML=inds.map(v=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});show('All');
 marquee(document.getElementById('mq'));}</script>
 </body>
 </html>

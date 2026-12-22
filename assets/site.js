@@ -34,8 +34,41 @@ window.workCards = list => list.map(c => `<a class="work reveal" href="case.html
 
 window.marquee = el => { const s = window.CASES.map(c => `<span>${esc(c.name)}</span>`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
 
+
+// Campaign highlight tiles: real images from assets/work/<slug>/, else a branded placeholder tile.
+window.campTiles = (max = 12) => {
+  const tiles = [];
+  for (const c of window.CASES) {
+    if (c.images.length) c.images.forEach(f => tiles.push(`<a class="camp reveal" href="case.html?c=${c.slug}"><img loading="lazy" src="assets/work/${c.slug}/${esc(f)}" alt="${esc(c.name)} campaign"><div class="cap">${esc(c.name)}</div></a>`));
+    else tiles.push(`<a class="camp reveal" href="case.html?c=${c.slug}" style="--r:${['4/5','1/1','3/4'][tiles.length % 3]}"><div class="ph"><div><b>${esc(c.name)}</b><div style="opacity:.7;font-size:14px;margin-top:6px">${esc(c.industry)}</div></div></div></a>`);
+  }
+  return tiles.slice(0, max).join('');
+};
+
+window.caseRows = list => list.map((c, i) => `<a class="crow reveal" href="case.html?c=${c.slug}">
+  <span class="i">${String(i + 1).padStart(2, '0')}</span>
+  <div><h3>${esc(c.name)}</h3><p>${esc(c.tag)} · ${esc(c.when)}</p></div>
+  <div class="r"><b>${esc(c.hero[0])}</b><span>${esc(c.hero[1])}</span></div>
+  <span class="btn ghost arrow" style="color:#fff">View </span></a>`).join('');
+
+// Count-up for [data-to] numbers, e.g. data-to="795" data-suf="K+".
+const countUp = el => {
+  const to = +el.dataset.to, suf = el.dataset.suf || '', dec = +(el.dataset.dec || 0), t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 1400), v = to * (1 - (1 - p) ** 3);
+    el.textContent = v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+// Preloader (home only): counts to 100 then fades.
+const loader = document.getElementById('loader');
+if (loader) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (() => { try { return sessionStorage.getItem('hopSeen'); } catch (e) { return 0; } })()) loader.remove();
+  else { const b = loader.querySelector('b'); let n = 0;
+    const tick = setInterval(() => { n = Math.min(100, n + 4); b.textContent = n + '%'; if (n === 100) { clearInterval(tick); loader.classList.add('done'); try { sessionStorage.setItem('hopSeen', 1); } catch (e) {} } }, 28); }
+}
+
 addEventListener('load', () => {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); e.target.querySelectorAll('[data-to]').forEach(countUp); if (e.target.dataset.to) countUp(e.target); io.unobserve(e.target); } }), {threshold: .12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 });
 }

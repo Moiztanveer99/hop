@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/hop-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="work">
@@ -29,13 +29,13 @@ const slug=new URLSearchParams(location.search).get('c');
 const i=Math.max(0,CASES.findIndex(c=>c.slug===slug)), c=CASES[i], n=CASES[(i+1)%CASES.length];
 document.title=c.name+' | Case Study | HOP Marketing Agency';
 document.getElementById('case').innerHTML=`
-<section class="band deep"><div class="in">
+<section class="band deep gridbg"><div class="in">
   <a href="work.html" style="text-decoration:none;opacity:.7;font-weight:600">&larr; All work</a>
   <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:36px 0 28px">${logoHTML(c,1)}<div><span class="kicker" style="margin:0">${esc(c.tag)} · ${esc(c.place)}</span><div style="opacity:.7">${esc(c.when)}</div></div></div>
   <h1 class="h-l" style="max-width:980px">${esc(c.name)}</h1>
   <p class="lead" style="margin-top:22px">${esc(c.summary)}</p>
   <div class="split" style="margin-top:56px;align-items:end">
-    <div><div class="num" style="font-size:clamp(72px,11vw,150px)">${esc(c.hero[0])}</div><div style="opacity:.8;font-size:18px">${esc(c.hero[1])}</div></div>
+    <div><div class="num gold" style="font-size:clamp(72px,11vw,150px)">${esc(c.hero[0])}</div><div style="opacity:.8;font-size:18px">${esc(c.hero[1])}</div></div>
     <ul class="chips">${c.services.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   </div>
 </div></section>
