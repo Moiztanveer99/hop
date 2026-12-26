@@ -300,3 +300,7 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 footer.foot a.adm{display:inline;padding:0;opacity:.35}
 footer.foot a.adm:hover{opacity:1}
+
+/* gold text: room for descenders (g, y, p) so background-clip does not cut them */
+.gold{padding-bottom:.22em;line-height:1.12}
+h1.gold,h2.gold{margin-bottom:-.22em}
