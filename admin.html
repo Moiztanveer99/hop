@@ -61,10 +61,23 @@ textarea{min-height:80px;resize:vertical}
   <span class="sp"></span>
   <span id="status">Not connected</span>
   <a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+  <button id="signout" class="hidden" type="button">Sign out</button>
 </header>
 
 <main>
-  <section class="card" id="connect">
+  <section class="card hidden" id="login" style="max-width:440px;margin:40px auto">
+    <h2>Admin sign in</h2>
+    <p class="muted">Sign in to edit the website.</p>
+    <form id="lf" class="form">
+      <label>Username<input id="lu" autocomplete="username" required></label>
+      <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+      <button class="dark" id="lgo" type="submit">Sign in</button>
+      <p class="err" id="lerr" style="color:var(--red);margin:0" hidden></p>
+      <button type="button" id="usetoken" style="border:0;background:none;color:var(--soft);font-weight:500;justify-self:start;padding:0">Sign in with a GitHub token instead</button>
+    </form>
+  </section>
+
+  <section class="card hidden" id="connect">
     <h2>Connect to GitHub</h2>
     <p class="muted">Saving writes straight to the site's GitHub repo. The live site updates about a minute after you save.</p>
     <div class="grid2">
@@ -125,6 +138,12 @@ textarea{min-height:80px;resize:vertical}
         <label>WhatsApp number (country code, digits only)<input id="s-wa" inputmode="numeric"></label>
         <label>Instagram link<input id="s-ig"></label>
         <label>Creator network size (shown as text)<input id="s-ct"></label></div>
+      <div class="card form" id="authcard"><h2>Admin login</h2>
+        <p class="muted" id="authinfo">Set a username and password so you can sign in without pasting the GitHub token. Your token is stored encrypted with this password.</p>
+        <div class="grid2"><label>Username<input id="au" autocomplete="off"></label><label>New password (12+ characters)<input id="ap" type="password" autocomplete="new-password"></label></div>
+        <label>Confirm password<input id="ap2" type="password" autocomplete="new-password"></label>
+        <div class="row"><button class="pri" id="asave" type="button">Save admin login</button><span class="muted" id="amsg" style="margin:0"></span></div>
+      </div>
     </section>
 
     <div class="card hidden" id="logwrap"><h2>Save log</h2><div id="log"></div></div>
@@ -160,18 +179,70 @@ const parseData = text => { const w = {}; new Function('window', text)(w); for (
 $('token').value = read('hopToken') || ''; $('remember').checked = !!read('hopToken');
 $('repo').value = read('hopRepo') || $('repo').value; $('branch').value = read('hopBranch') || $('branch').value;
 const showErr = m => { $('cerr').textContent = m; $('cerr').hidden = !m; };
+// Connect with a GitHub token (typed, remembered, or decrypted from the admin login).
+const connectWith = async (token, remember) => {
+  $('token').value = token;
+  const f = await gh(`contents/assets/data.js?ref=${encodeURIComponent($('branch').value.trim())}`);
+  if (!f) throw new Error('assets/data.js not found in that repo/branch.');
+  S = parseData(b64ToText(f.content)); dataSha = f.sha; online = true;
+  store('hopToken', remember ? token : null); store('hopRepo', $('repo').value.trim()); store('hopBranch', $('branch').value.trim());
+  try { sessionStorage.setItem('hopSess', token); } catch (e) {}
+  start(`Connected to ${$('repo').value.trim()}`);
+};
 $('go').onclick = async () => {
   showErr(''); if (!$('token').value.trim()) return showErr('Paste your GitHub token first.');
   $('go').disabled = true; $('go').textContent = 'Connecting…';
-  try {
-    const f = await gh(`contents/assets/data.js?ref=${encodeURIComponent($('branch').value.trim())}`);
-    if (!f) throw new Error('assets/data.js not found in that repo/branch.');
-    S = parseData(b64ToText(f.content)); dataSha = f.sha; online = true;
-    store('hopToken', $('remember').checked ? $('token').value.trim() : null); store('hopRepo', $('repo').value.trim()); store('hopBranch', $('branch').value.trim());
-    start(`Connected to ${$('repo').value.trim()}`);
-  } catch (e) { showErr('Could not connect: ' + e.message); }
+  try { await connectWith($('token').value.trim(), $('remember').checked); } catch (e) { showErr('Could not connect: ' + e.message); }
   $('go').disabled = false; $('go').textContent = 'Connect';
 };
+
+// ---------- admin login (username + password unlock an encrypted copy of the token) ----------
+// The encrypted token sits in assets/admin-auth.json. Without the right username and password it is useless.
+const kdf = async (user, pass, salt, iter) => {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(user.trim().toLowerCase() + ':' + pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+};
+const u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0)), b64 = u => btoa(String.fromCharCode(...u));
+const sealToken = async (user, pass, token) => {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await kdf(user, pass, salt, iter), new TextEncoder().encode(JSON.stringify({token, repo: $('repo').value.trim(), branch: $('branch').value.trim()})));
+  return {v: 1, iter, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct))};
+};
+const openToken = async (user, pass, a) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: u8(a.iv)}, await kdf(user, pass, u8(a.salt), a.iter), u8(a.ct))));
+let AUTH = null;
+$('lf').onsubmit = async e => {
+  e.preventDefault(); const err = $('lerr'); err.hidden = true; $('lgo').disabled = true; $('lgo').textContent = 'Signing in…';
+  let t = null;
+  try { t = await openToken($('lu').value, $('lp').value, AUTH); } catch (x) { err.textContent = 'Wrong username or password.'; err.hidden = false; }
+  if (t) { $('repo').value = t.repo; $('branch').value = t.branch;
+    try { await connectWith(t.token, false); } catch (x) { err.textContent = 'Signed in, but GitHub refused the saved token (' + x.message + '). It may have expired: sign in with a new token and save the admin login again.'; err.hidden = false; } }
+  $('lgo').disabled = false; $('lgo').textContent = 'Sign in';
+};
+$('usetoken').onclick = () => { $('login').classList.add('hidden'); $('connect').classList.remove('hidden'); };
+$('asave').onclick = async () => {
+  const u = $('au').value.trim(), p = $('ap').value, msg = $('amsg');
+  if (u.length < 3) return msg.textContent = 'Username needs at least 3 characters.';
+  if (p.length < 12) return msg.textContent = 'Password needs at least 12 characters.';
+  if (p !== $('ap2').value) return msg.textContent = 'Passwords do not match.';
+  msg.textContent = 'Saving…'; $('asave').disabled = true;
+  try {
+    const sealed = await sealToken(u, p, $('token').value.trim()), br = $('branch').value.trim();
+    const cur = await gh(`contents/assets/admin-auth.json?ref=${encodeURIComponent(br)}`);
+    await gh('contents/assets/admin-auth.json', {method: 'PUT', body: JSON.stringify({message: 'Admin: update admin login', content: textToB64(JSON.stringify(sealed)), branch: br, ...(cur ? {sha: cur.sha} : {})})});
+    AUTH = sealed; $('ap').value = $('ap2').value = ''; msg.textContent = 'Saved. You can now sign in with this username and password (live in about a minute).';
+  } catch (e) { msg.textContent = 'Could not save: ' + e.message; }
+  $('asave').disabled = false;
+};
+$('signout').onclick = () => { store('hopToken', null); try { sessionStorage.removeItem('hopSess'); } catch (e) {} location.reload(); };
+
+// On load: reuse this tab's session or a remembered token, else show sign-in (or the token form if no login is set up yet).
+(async () => {
+  try { const r = await fetch('assets/admin-auth.json', {cache: 'no-store'}); if (r.ok) AUTH = await r.json(); } catch (e) {}
+  let sess = null; try { sess = sessionStorage.getItem('hopSess'); } catch (e) {}
+  const saved = sess || read('hopToken');
+  if (saved) { try { return await connectWith(saved, !!read('hopToken')); } catch (e) {} }
+  $(AUTH ? 'login' : 'connect').classList.remove('hidden');
+})();
 $('offline').onclick = async () => {
   showErr('');
   try { const r = await fetch('assets/data.js', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); S = parseData(await r.text()); online = false; start('Offline: download data.js when done'); }
@@ -179,7 +250,8 @@ $('offline').onclick = async () => {
 };
 const start = msg => {
   $('status').textContent = msg; $('connect').classList.add('hidden'); $('app').classList.remove('hidden'); $('savebar').classList.remove('hidden');
-  $('save').classList.toggle('hidden', !online); renderAll();
+  $('save').classList.toggle('hidden', !online); $('signout').classList.toggle('hidden', !online); $('authcard').classList.toggle('hidden', !online);
+  $('login').classList.add('hidden'); renderAll();
 };
 
 // ---------- helpers ----------

@@ -22,7 +22,7 @@ document.body.insertAdjacentHTML('beforeend', `<footer class="foot band"><div cl
     <div><h4>Services</h4><a href="services.html">Social media management</a><a href="services.html">Content production</a><a href="services.html">Meta ads</a><a href="influencers.html">Influencer marketing</a><a href="services.html">Brand launches</a></div>
     <div><h4>Get in touch</h4><a href="${window.waLink()}" target="_blank" rel="noopener">${WA_DISPLAY || 'WhatsApp'}</a><a href="${window.waLink('Hi HOP, I want to book an influencer.')}" target="_blank" rel="noopener">Book an influencer</a><a href="contact.html">Start a project</a><span>Karachi, Pakistan</span></div>
   </div>
-  <div class="base"><span>© ${new Date().getFullYear()} HOP Marketing & PR Agency. All rights reserved.</span><span>21+ brands · 1,000+ creators</span></div></div></footer>
+  <div class="base"><span>© ${new Date().getFullYear()} HOP Marketing & PR Agency. All rights reserved.</span><span>21+ brands · 1,000+ creators · <a class="adm" href="admin.html" rel="nofollow">Admin</a></span></div></div></footer>
   <a class="wa" href="${window.waLink()}" target="_blank" rel="noopener" aria-label="Chat with HOP on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg></a>`);
 
 const btn = document.querySelector('.menu'), nav = document.getElementById('nav');

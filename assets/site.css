@@ -297,3 +297,6 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 .marquee.held{cursor:grabbing}
 .marquee .track{animation:none!important;will-change:transform}
 .marquee .bl{pointer-events:none}
+
+footer.foot a.adm{display:inline;padding:0;opacity:.35}
+footer.foot a.adm:hover{opacity:1}
