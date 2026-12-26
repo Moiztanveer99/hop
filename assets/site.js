@@ -34,7 +34,20 @@ window.workCards = list => list.map(c => `<a class="work reveal" href="case.html
   <div class="num">${esc(c.hero[0])}</div><p class="nl">${esc(c.hero[1])}</p>
   <div class="bottom"></div></a>`).join('');
 
-window.marquee = el => { const s = window.BRANDS.map(([slug, n]) => `<img class="bl" src="assets/clients/${slug}.jpg" alt="${esc(n)}" loading="lazy">`).join(''); el.innerHTML = `<div class="track">${s}${s}</div>`; };
+// Logo bar: scrolls on its own; press and hold to pause, drag/swipe to move it, release to resume.
+window.marquee = el => {
+  const s = window.BRANDS.map(([slug, n]) => `<img class="bl" src="assets/clients/${slug}.jpg" alt="${esc(n)}" loading="lazy" draggable="false">`).join('');
+  el.innerHTML = `<div class="track">${s}${s}</div>`;
+  const track = el.firstChild, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0, held = false, startX = 0, startOff = 0, last = performance.now();
+  const wrap = () => { const half = track.scrollWidth / 2; if (half) { x %= half; if (x > 0) x -= half; } };
+  const frame = t => { if (!held && auto) x -= (t - last) * 0.05; last = t; wrap(); track.style.transform = `translateX(${x}px)`; requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+  el.addEventListener('pointerdown', e => { held = true; startX = e.clientX; startOff = x; el.setPointerCapture(e.pointerId); el.classList.add('held'); });
+  el.addEventListener('pointermove', e => { if (held) x = startOff + (e.clientX - startX); });
+  const up = () => { held = false; el.classList.remove('held'); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+};
 
 
 // Creator photo: assets/creators/<handle>.jpg (falls back to the initial if missing).

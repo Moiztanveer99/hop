@@ -2,6 +2,9 @@
 window.WHATSAPP = '923340249622';
 window.INSTAGRAM = 'https://www.instagram.com/hop_marketing.agency/';
 
+// Services: [title, description, [what's included]].
+window.SERVICES = [["Social media management", "We run your Instagram, Facebook and TikTok end to end: strategy, calendars, captions, posting and replies.", ["Content strategy", "Monthly calendars", "Community management", "Monthly reports"]], ["Content production", "Photo and video shoots that make people stop scrolling, from product close-ups to trend-led reels.", ["Product & food photography", "In-store shoots", "Reels & short-form", "Cinematic video"]], ["Performance marketing", "Meta ads that bring real customers: WhatsApp chats, leads, website sales and local footfall.", ["WhatsApp & lead ads", "Sales & traffic campaigns", "Hyper-local targeting", "Weekly optimisation"]], ["Influencer & PR", "Creators, bloggers and events that put your brand in front of audiences who already trust them.", ["Influencer collaborations", "Blogger campaigns", "Launch events", "Mall & brand activations"]], ["Brand launches", "Taking new brands from nothing to noticed: setup, teasers and a launch month built for momentum.", ["Meta Business setup", "Google Business Profile", "Teaser campaigns", "Launch-day hype"]], ["Branding & reputation", "The details that make a brand look established: identity, profiles, reviews and LinkedIn.", ["Logo & identity", "Profile clean-ups", "Google & Facebook reviews", "LinkedIn management"]]];
+
 // Client case studies. Results are shown as percentages/growth so client spend can't be worked out.
 // Client logo: put a square JPG at assets/clients/<slug>.jpg. Without it, the first letter is shown.
 // Campaign images: put files in assets/work/<slug>/ and list them in images, e.g. images:['1.jpg','2.jpg'].
@@ -11,7 +14,7 @@ window.BRANDS = [['snapchick','Snapchick'],['shaino-italia','Shaino Italia'],['f
 
 // Creator network: Instagram handles of influencers HOP works with.
 window.CREATORS_TOTAL = '1,000+';
-window.CREATORS = ['darakhshankhan_','qeeratmahad_','maheenobaid','aimanzamanofficial','hazeehra_','izmah.ahmed','alishbakhan.___','inayakhan0fficial','blinkingvibes','eshaayazhussainofficial','taliajann','exploringsisters._','anum_nadeemm','maaairakhan','saba_maaz123','manahilhameed__','khushimaheen_13','rahatghaniofficial','_meandshe','mayurikumariofficial','fizzartisticc','shanza.murtaza','justharmain','thenidawajid','rabeecakhan','hafsa._.khan1'];
+window.CREATORS = ['darakhshankhan_','qeeratmahad_','maheenobaid','aimanzamanofficial','hazeehra_','izmah.ahmed','alishbakhan.___','inayakhan0fficial','blinkingvibes','eshaayazhussainofficial','taliajann','exploringsisters._','anum_nadeemm','maaairakhan','saba_maaz123','manahilhameed__','khushimaheen_13','rahatghaniofficial','_meandshe','mayurikumariofficial','fizzartisticc','shanza.murtaza','justharmain','thenidawajid','rabeecakhan','hafsa._.khan1','moiztanveer99'];
 
 window.CASES = [
   {slug:'amour', industry:'Food & café', images:[], name:'Amour Live Bakery & Café', tag:'Bakery & café', place:'Clifton, Karachi', when:'Apr 2026 – present',

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOP Admin</title>
+<link rel="icon" href="assets/hop-logo.png">
+<style>
+:root{--g:#163020;--d:#0b1710;--sun:#e8b23a;--bg:#f4f1ea;--card:#fff;--ink:#14231a;--soft:#5b6b60;--line:rgba(20,35,26,.14);--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--d);color:#fff;display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);flex-wrap:wrap}
+header img{height:30px}
+header h1{font-size:16px;margin:0;font-weight:600;opacity:.85}
+header .sp{flex:1}
+#status{font-size:13px;opacity:.75}
+button,.btn{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.pri{background:var(--sun);border-color:var(--sun)}
+button.dark{background:var(--g);color:#fff;border-color:var(--g)}
+button.del{color:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ic{min-height:34px;width:34px;padding:0;justify-content:center}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+h2{font-size:22px;margin:0 0 6px}
+.muted{color:var(--soft);font-size:13px;margin:0 0 14px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+input,textarea,select{font:15px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:28px 64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.item.drag{opacity:.4}.item.over{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.handle{cursor:grab;font-size:20px;color:var(--soft);text-align:center;user-select:none}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--bg);display:block}
+.thumb.round{border-radius:50%}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.pending{font-size:11px;font-weight:700;color:#7a5411;background:#fbe7c6;border-radius:999px;padding:2px 8px}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.clist button{width:100%;justify-content:space-between;border-radius:12px;margin-bottom:6px}
+.clist button[aria-current=true]{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.form{display:grid;gap:12px}
+#savebar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#savebar .sp{flex:1}
+#dirty{font-size:13px;color:var(--soft)}
+#log{font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--d);color:#d9f0e0;border-radius:12px;padding:12px;max-height:220px;overflow:auto}
+.hidden{display:none!important}
+.warn{background:#fff7e6;border:1px solid #f0d49a;border-radius:12px;padding:10px 12px;font-size:13px}
+@media(max-width:760px){.split,.grid2{grid-template-columns:1fr}.item{grid-template-columns:24px 52px minmax(0,1fr)}.item .acts{grid-column:2/-1}.thumb{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/hop-logo-white.png" alt="HOP">
+  <h1>Website admin</h1>
+  <span class="sp"></span>
+  <span id="status">Not connected</span>
+  <a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+</header>
+
+<main>
+  <section class="card" id="connect">
+    <h2>Connect to GitHub</h2>
+    <p class="muted">Saving writes straight to the site's GitHub repo. The live site updates about a minute after you save.</p>
+    <div class="grid2">
+      <label>Repository<input id="repo" value="Moiztanveer99/hop" autocomplete="off"></label>
+      <label>Branch<input id="branch" value="main" autocomplete="off"></label>
+    </div>
+    <label style="margin-top:12px">GitHub token<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="muted" style="margin-top:6px">Use a fine-grained token with access to only this repo and <b>Contents: Read and write</b>. Never share it.</p>
+    <div class="row">
+      <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="remember" style="width:auto"> Remember token on this device</label>
+      <span class="sp" style="flex:1"></span>
+      <button id="offline" type="button">Edit without GitHub</button>
+      <button id="go" class="dark" type="button">Connect</button>
+    </div>
+    <p class="err" id="cerr" style="color:var(--red);margin:10px 0 0" hidden></p>
+  </section>
+
+  <div id="app" class="hidden">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="brands" aria-selected="true">Brands &amp; logo bar</button>
+      <button role="tab" data-t="cases">Case studies</button>
+      <button role="tab" data-t="services">Services</button>
+      <button role="tab" data-t="creators">Influencers</button>
+      <button role="tab" data-t="settings">Settings</button>
+    </nav>
+
+    <section data-p="brands">
+      <div class="card"><h2>Brands &amp; logo bar</h2><p class="muted">Drag ☰ to reorder. This order is the logo bar and the brand cards. Brands that have a case study open it when clicked.</p>
+        <div class="list" id="brands"></div></div>
+      <div class="card"><h2>Add a brand</h2>
+        <div class="grid2"><label>Brand name<input id="nb-name"></label><label>Logo (square works best)<input id="nb-logo" type="file" accept="image/*"></label></div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="nb-add" type="button">Add brand</button></div></div>
+    </section>
+
+    <section data-p="cases" class="hidden">
+      <div class="split">
+        <div class="card clist"><h2>Case studies</h2><p class="muted">Top 4 show on the home page.</p><div id="clist"></div>
+          <label style="margin-top:12px">New case for brand<select id="nc-brand"></select></label>
+          <button class="pri" id="nc-add" type="button" style="margin-top:8px">Add case study</button></div>
+        <div class="card form" id="cform"></div>
+      </div>
+    </section>
+
+    <section data-p="services" class="hidden">
+      <div class="card"><h2>Services</h2><p class="muted">Drag to reorder. First 6 show on the home page.</p><div class="list" id="services"></div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="ns-add" type="button">Add service</button></div></div>
+    </section>
+
+    <section data-p="creators" class="hidden">
+      <div class="card"><h2>Influencers</h2><p class="muted">Drag to reorder. The first 4 show on the home page; the Influencers page loads 10 at a time.</p><div class="list" id="creators"></div></div>
+      <div class="card"><h2>Add an influencer</h2>
+        <div class="grid2"><label>Instagram handle or link<input id="ni-h" placeholder="@handle"></label><label>Photo<input id="ni-ph" type="file" accept="image/*"></label></div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="ni-add" type="button">Add influencer</button></div></div>
+    </section>
+
+    <section data-p="settings" class="hidden">
+      <div class="card form"><h2>Settings</h2>
+        <label>WhatsApp number (country code, digits only)<input id="s-wa" inputmode="numeric"></label>
+        <label>Instagram link<input id="s-ig"></label>
+        <label>Creator network size (shown as text)<input id="s-ct"></label></div>
+    </section>
+
+    <div class="card hidden" id="logwrap"><h2>Save log</h2><div id="log"></div></div>
+  </div>
+</main>
+
+<div id="savebar" class="hidden">
+  <span id="dirty">No changes</span><span class="sp"></span>
+  <button id="dl" type="button">Download data.js</button>
+  <button id="save" class="pri" type="button" disabled>Save &amp; publish</button>
+</div>
+
+<script>{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS = ['WHATSAPP','INSTAGRAM','SERVICES','BRANDS','CREATORS_TOTAL','CREATORS','CASES'];
+let S = null, dataSha = null, online = false, dirty = false, curCase = 0;
+const pending = {};                     // path -> {b64, url} images to upload on save
+const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+// ---------- GitHub ----------
+const gh = async (path, opt = {}) => {
+  const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/${path}`, {...opt, headers: {Accept: 'application/vnd.github+json', Authorization: `Bearer ${$('token').value.trim()}`, ...(opt.headers || {})}});
+  if (!r.ok && r.status !== 404) { let m = r.statusText; try { m = (await r.json()).message; } catch (e) {} throw new Error(`${r.status} ${m}`); }
+  return r.status === 404 ? null : r.json();
+};
+const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const textToB64 = t => { const u = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+const parseData = text => { const w = {}; new Function('window', text)(w); for (const k of KEYS) if (w[k] === undefined) throw new Error('data.js is missing ' + k); return w; };
+
+// ---------- connect ----------
+$('token').value = read('hopToken') || ''; $('remember').checked = !!read('hopToken');
+$('repo').value = read('hopRepo') || $('repo').value; $('branch').value = read('hopBranch') || $('branch').value;
+const showErr = m => { $('cerr').textContent = m; $('cerr').hidden = !m; };
+$('go').onclick = async () => {
+  showErr(''); if (!$('token').value.trim()) return showErr('Paste your GitHub token first.');
+  $('go').disabled = true; $('go').textContent = 'Connecting…';
+  try {
+    const f = await gh(`contents/assets/data.js?ref=${encodeURIComponent($('branch').value.trim())}`);
+    if (!f) throw new Error('assets/data.js not found in that repo/branch.');
+    S = parseData(b64ToText(f.content)); dataSha = f.sha; online = true;
+    store('hopToken', $('remember').checked ? $('token').value.trim() : null); store('hopRepo', $('repo').value.trim()); store('hopBranch', $('branch').value.trim());
+    start(`Connected to ${$('repo').value.trim()}`);
+  } catch (e) { showErr('Could not connect: ' + e.message); }
+  $('go').disabled = false; $('go').textContent = 'Connect';
+};
+$('offline').onclick = async () => {
+  showErr('');
+  try { const r = await fetch('assets/data.js', {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); S = parseData(await r.text()); online = false; start('Offline: download data.js when done'); }
+  catch (e) { showErr('Could not load assets/data.js from this site: ' + e.message); }
+};
+const start = msg => {
+  $('status').textContent = msg; $('connect').classList.add('hidden'); $('app').classList.remove('hidden'); $('savebar').classList.remove('hidden');
+  $('save').classList.toggle('hidden', !online); renderAll();
+};
+
+// ---------- helpers ----------
+const touch = () => { dirty = true; $('dirty').textContent = `Unsaved changes${Object.keys(pending).length ? ` · ${Object.keys(pending).length} image(s) to upload` : ''}`; $('save').disabled = false; };
+const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+const handleOf = s => s.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, '');
+const img = path => pending[path]?.url || `${path}?v=${Date.now() % 1e6}`;
+const caseOf = slug => S.CASES.find(c => c.slug === slug);
+// Resize to a square JPEG (centre crop) so the site stays fast.
+const squareJpeg = (file, size = 320) => new Promise((res, rej) => {
+  const fr = new FileReader(); fr.onerror = rej;
+  fr.onload = () => { const im = new Image(); im.onerror = () => rej(new Error('Not an image'));
+    im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = size; const s = Math.min(im.width, im.height);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, size, size);
+      const url = c.toDataURL('image/jpeg', .86); res({url, b64: url.split(',')[1]}); };
+    im.src = fr.result; };
+  fr.readAsDataURL(file);
+});
+const setImage = async (path, file) => { pending[path] = await squareJpeg(file); touch(); };
+
+// Drag-and-drop reorder (plus up/down buttons for touch screens).
+const sortable = (box, arr, rerender) => {
+  let from = null;
+  box.querySelectorAll('.item').forEach((el, i) => {
+    el.draggable = true;
+    el.addEventListener('dragstart', e => { from = i; el.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+    el.addEventListener('dragend', () => el.classList.remove('drag'));
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); if (from === null || from === i) return; arr.splice(i, 0, arr.splice(from, 1)[0]); touch(); rerender(); });
+  });
+  box.onclick = e => { const b = e.target.closest('[data-mv]'); if (!b) return; const i = +b.dataset.i, j = i + +b.dataset.mv; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; touch(); rerender(); };
+};
+const moveBtns = i => `<button class="ic" type="button" data-mv="-1" data-i="${i}" aria-label="Move up">↑</button><button class="ic" type="button" data-mv="1" data-i="${i}" aria-label="Move down">↓</button>`;
+
+// ---------- brands ----------
+const renderBrands = () => {
+  const box = $('brands');
+  box.innerHTML = S.BRANDS.map(([slug, name], i) => { const p = `assets/clients/${slug}.jpg`; return `<div class="item">
+    <span class="handle" title="Drag to reorder">☰</span><img class="thumb" src="${esc(img(p))}" alt="" onerror="this.style.visibility='hidden'">
+    <div><input value="${esc(name)}" data-bn="${i}" aria-label="Brand name"><div class="muted" style="margin:4px 0 0">${esc(slug)}${caseOf(slug) ? ' · has case study' : ''} ${pending[p] ? '<span class="pending">new logo</span>' : ''}</div></div>
+    <div class="acts">${moveBtns(i)}<label class="btn" style="min-height:34px">Logo<input type="file" accept="image/*" data-bl="${i}" hidden></label><button class="del" type="button" data-bd="${i}">Delete</button></div></div>`; }).join('');
+  box.querySelectorAll('[data-bn]').forEach(el => el.oninput = () => { S.BRANDS[el.dataset.bn][1] = el.value; touch(); });
+  box.querySelectorAll('[data-bl]').forEach(el => el.onchange = async () => { const f = el.files[0]; if (f) { await setImage(`assets/clients/${S.BRANDS[el.dataset.bl][0]}.jpg`, f); renderBrands(); } });
+  box.querySelectorAll('[data-bd]').forEach(el => el.onclick = () => { const [slug, n] = S.BRANDS[el.dataset.bd]; if (caseOf(slug)) return alert(`Delete the "${n}" case study first.`); if (!confirm(`Remove ${n} from the site?`)) return; S.BRANDS.splice(el.dataset.bd, 1); touch(); renderBrands(); renderCaseSelect(); });
+  sortable(box, S.BRANDS, renderBrands);
+};
+$('nb-add').onclick = async () => {
+  const name = $('nb-name').value.trim(), f = $('nb-logo').files[0]; if (!name) return alert('Enter the brand name.');
+  let slug = slugify(name); if (!slug) return alert('Use letters or numbers in the name.');
+  if (S.BRANDS.some(b => b[0] === slug)) return alert('A brand with that name already exists.');
+  if (f) await setImage(`assets/clients/${slug}.jpg`, f);
+  S.BRANDS.push([slug, name]); $('nb-name').value = ''; $('nb-logo').value = ''; touch(); renderBrands(); renderCaseSelect();
+};
+
+// ---------- case studies ----------
+const renderCaseSelect = () => { const free = S.BRANDS.filter(([s]) => !caseOf(s)); $('nc-brand').innerHTML = free.length ? free.map(([s, n]) => `<option value="${esc(s)}">${esc(n)}</option>`).join('') : '<option value="">All brands have a case study</option>'; };
+const renderCases = () => {
+  $('clist').innerHTML = S.CASES.map((c, i) => `<button type="button" data-c="${i}" aria-current="${i === curCase}"><span>${i + 1}. ${esc(c.name)}</span><span class="muted" style="margin:0">${esc(c.hero[0])}</span></button>`).join('');
+  $('clist').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { curCase = +b.dataset.c; renderCases(); });
+  const c = S.CASES[curCase], f = $('cform');
+  if (!c) { f.innerHTML = '<p class="muted">No case studies yet.</p>'; return; }
+  const lines = a => a.join('\n'), pairs = a => a.map(r => r.join(' | ')).join('\n');
+  f.innerHTML = `<div class="row"><h2 style="flex:1">${esc(c.name)}</h2><button type="button" class="ic" id="cu" aria-label="Move up">↑</button><button type="button" class="ic" id="cd" aria-label="Move down">↓</button><button class="del" type="button" id="cx">Delete</button></div>
+    <div class="warn">Use percentages or growth (e.g. +120%, 3x) so clients' spend can't be worked out.</div>
+    <div class="grid2"><label>Name<input data-k="name" value="${esc(c.name)}"></label><label>Industry (Work page filter)<input data-k="industry" value="${esc(c.industry)}"></label>
+    <label>Tag<input data-k="tag" value="${esc(c.tag)}"></label><label>Place<input data-k="place" value="${esc(c.place)}"></label>
+    <label>Dates<input data-k="when" value="${esc(c.when)}"></label><span></span>
+    <label>Headline number<input data-h="0" value="${esc(c.hero[0])}"></label><label>Headline label<input data-h="1" value="${esc(c.hero[1])}"></label></div>
+    <label>Summary<textarea data-k="summary">${esc(c.summary)}</textarea></label>
+    <label>The challenge<textarea data-k="challenge">${esc(c.challenge)}</textarea></label>
+    <label>What we did (one per line)<textarea data-a="approach" rows="5">${esc(lines(c.approach))}</textarea></label>
+    <label>Results (one per line: number | label)<textarea data-r rows="6">${esc(pairs(c.results))}</textarea></label>
+    <label>Highlight quote<textarea data-k="highlight">${esc(c.highlight)}</textarea></label>
+    <label>Services (comma separated)<input data-sv value="${esc(c.services.join(', '))}"></label>
+    <label>Campaign images (file names in assets/work/${esc(c.slug)}/, comma separated)<input data-im value="${esc(c.images.join(', '))}"></label>`;
+  f.querySelectorAll('[data-k]').forEach(el => el.oninput = () => { c[el.dataset.k] = el.value; touch(); if (el.dataset.k === 'name') renderCasesList(); });
+  f.querySelectorAll('[data-h]').forEach(el => el.oninput = () => { c.hero[+el.dataset.h] = el.value; touch(); renderCasesList(); });
+  f.querySelector('[data-a]').oninput = e => { c.approach = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); touch(); };
+  f.querySelector('[data-r]').oninput = e => { c.results = e.target.value.split('\n').map(s => s.split('|').map(x => x.trim())).filter(r => r[0]).map(r => [r[0], r.slice(1).join(' | ')]); touch(); };
+  f.querySelector('[data-sv]').oninput = e => { c.services = e.target.value.split(',').map(s => s.trim()).filter(Boolean); touch(); };
+  f.querySelector('[data-im]').oninput = e => { c.images = e.target.value.split(',').map(s => s.trim()).filter(Boolean); touch(); };
+  const mv = d => { const j = curCase + d; if (j < 0 || j >= S.CASES.length) return; [S.CASES[curCase], S.CASES[j]] = [S.CASES[j], S.CASES[curCase]]; curCase = j; touch(); renderCases(); };
+  $('cu').onclick = () => mv(-1); $('cd').onclick = () => mv(1);
+  $('cx').onclick = () => { if (!confirm(`Delete the ${c.name} case study? The brand stays on the site.`)) return; S.CASES.splice(curCase, 1); curCase = 0; touch(); renderCases(); renderCaseSelect(); renderBrands(); };
+};
+const renderCasesList = () => $('clist').querySelectorAll('[data-c]').forEach((b, i) => { const c = S.CASES[i]; b.innerHTML = `<span>${i + 1}. ${esc(c.name)}</span><span class="muted" style="margin:0">${esc(c.hero[0])}</span>`; });
+$('nc-add').onclick = () => {
+  const slug = $('nc-brand').value; if (!slug) return; const name = S.BRANDS.find(b => b[0] === slug)[1];
+  S.CASES.push({slug, industry: '', images: [], name, tag: '', place: 'Karachi', when: '', hero: ['+0%', ''], summary: '', challenge: '', approach: [], results: [], highlight: '', services: []});
+  curCase = S.CASES.length - 1; touch(); renderCases(); renderCaseSelect(); renderBrands();
+};
+
+// ---------- services ----------
+const renderServices = () => {
+  const box = $('services');
+  box.innerHTML = S.SERVICES.map(([h, p, l], i) => `<div class="item" style="grid-template-columns:28px minmax(0,1fr) auto">
+    <span class="handle">☰</span>
+    <div class="form"><label>Title<input value="${esc(h)}" data-s="${i}" data-f="0"></label><label>Description<textarea data-s="${i}" data-f="1">${esc(p)}</textarea></label><label>What's included (one per line, first 3 show on home)<textarea data-s="${i}" data-f="2">${esc(l.join('\n'))}</textarea></label></div>
+    <div class="acts">${moveBtns(i)}<button class="del" type="button" data-sd="${i}">Delete</button></div></div>`).join('');
+  box.querySelectorAll('[data-s]').forEach(el => el.oninput = () => { const s = S.SERVICES[el.dataset.s], k = +el.dataset.f; s[k] = k === 2 ? el.value.split('\n').map(x => x.trim()).filter(Boolean) : el.value; touch(); });
+  box.querySelectorAll('[data-sd]').forEach(el => el.onclick = () => { if (!confirm('Delete this service?')) return; S.SERVICES.splice(el.dataset.sd, 1); touch(); renderServices(); });
+  sortable(box, S.SERVICES, renderServices);
+};
+$('ns-add').onclick = () => { S.SERVICES.push(['New service', '', []]); touch(); renderServices(); };
+
+// ---------- influencers ----------
+const renderCreators = () => {
+  const box = $('creators');
+  box.innerHTML = S.CREATORS.map((h, i) => { const p = `assets/creators/${h}.jpg`; return `<div class="item">
+    <span class="handle">☰</span><img class="thumb round" src="${esc(img(p))}" alt="" onerror="this.style.visibility='hidden'">
+    <div><b>@${esc(h)}</b> ${pending[p] ? '<span class="pending">new photo</span>' : ''}<div class="muted" style="margin:2px 0 0">#${i + 1}${i < 4 ? ' · on home page' : ''}</div></div>
+    <div class="acts">${moveBtns(i)}<label class="btn" style="min-height:34px">Photo<input type="file" accept="image/*" data-cp="${i}" hidden></label><button class="del" type="button" data-cd="${i}">Delete</button></div></div>`; }).join('');
+  box.querySelectorAll('[data-cp]').forEach(el => el.onchange = async () => { const f = el.files[0]; if (f) { await setImage(`assets/creators/${S.CREATORS[el.dataset.cp]}.jpg`, f); renderCreators(); } });
+  box.querySelectorAll('[data-cd]').forEach(el => el.onclick = () => { if (!confirm(`Remove @${S.CREATORS[el.dataset.cd]}?`)) return; S.CREATORS.splice(el.dataset.cd, 1); touch(); renderCreators(); });
+  sortable(box, S.CREATORS, renderCreators);
+};
+$('ni-add').onclick = async () => {
+  const h = handleOf($('ni-h').value), f = $('ni-ph').files[0];
+  if (!/^[\w.]+$/.test(h)) return alert('Enter a valid Instagram handle.'); if (S.CREATORS.includes(h)) return alert('Already in the list.');
+  if (f) await setImage(`assets/creators/${h}.jpg`, f);
+  S.CREATORS.push(h); $('ni-h').value = ''; $('ni-ph').value = ''; touch(); renderCreators();
+};
+
+// ---------- settings ----------
+const renderSettings = () => {
+  $('s-wa').value = S.WHATSAPP; $('s-ig').value = S.INSTAGRAM; $('s-ct').value = S.CREATORS_TOTAL;
+  $('s-wa').oninput = e => { S.WHATSAPP = e.target.value.replace(/\D/g, ''); touch(); };
+  $('s-ig').oninput = e => { S.INSTAGRAM = e.target.value.trim(); touch(); };
+  $('s-ct').oninput = e => { S.CREATORS_TOTAL = e.target.value.trim(); touch(); };
+};
+
+const renderAll = () => { renderBrands(); renderCaseSelect(); renderCases(); renderServices(); renderCreators(); renderSettings(); };
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('hidden', p.dataset.p !== b.dataset.t));
+});
+
+// ---------- save ----------
+const build = () => {
+  const arr = a => '[\n' + a.map(x => '  ' + JSON.stringify(x)).join(',\n') + '\n]';
+  return `// HOP website content. Edit it in admin.html (or by hand). Saved ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC.
+// Case studies use percentages/growth so client spend can't be worked out.
+// Logos: assets/clients/<slug>.jpg · creator photos: assets/creators/<handle>.jpg · campaign images: assets/work/<slug>/
+
+window.WHATSAPP = ${JSON.stringify(S.WHATSAPP)};
+window.INSTAGRAM = ${JSON.stringify(S.INSTAGRAM)};
+
+// Services: [title, description, [what's included]].
+window.SERVICES = ${arr(S.SERVICES)};
+
+// Logo bar + brand cards, in display order: [slug, name].
+window.BRANDS = ${arr(S.BRANDS)};
+
+window.CREATORS_TOTAL = ${JSON.stringify(S.CREATORS_TOTAL)};
+window.CREATORS = ${arr(S.CREATORS)};
+
+window.CASES = ${arr(S.CASES)};
+`;
+};
+$('dl').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([build()], {type: 'text/javascript'})); a.download = 'data.js'; a.click();
+  if (Object.keys(pending).length) alert('New images are only uploaded by "Save & publish". When working offline, add the image files to the site folder yourself.');
+};
+const log = m => { $('logwrap').classList.remove('hidden'); $('log').textContent += m + '\n'; $('log').scrollTop = 1e9; };
+$('save').onclick = async () => {
+  const text = build(); try { parseData(text); } catch (e) { return alert('Could not build data.js: ' + e.message); }
+  $('save').disabled = true; $('log').textContent = ''; const br = $('branch').value.trim();
+  try {
+    for (const [path, im] of Object.entries(pending)) {
+      log('Uploading ' + path + ' …');
+      const cur = await gh(`contents/${path}?ref=${encodeURIComponent(br)}`);
+      await gh(`contents/${path}`, {method: 'PUT', body: JSON.stringify({message: `Admin: update ${path}`, content: im.b64, branch: br, ...(cur ? {sha: cur.sha} : {})})});
+      delete pending[path];
+    }
+    log('Saving assets/data.js …');
+    const r = await gh('contents/assets/data.js', {method: 'PUT', body: JSON.stringify({message: 'Admin: update site content', content: textToB64(text), branch: br, sha: dataSha})});
+    dataSha = r.content.sha; dirty = false;
+    log('Done. The live site updates in about a minute.'); $('dirty').textContent = 'All changes saved';
+  } catch (e) {
+    log('Error: ' + e.message + (/409|does not match/.test(e.message) ? '\nThe file changed on GitHub since you opened admin. Reload this page and redo your edit.' : ''));
+    $('save').disabled = false;
+  }
+};
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+}</script>
+</body>
+</html>

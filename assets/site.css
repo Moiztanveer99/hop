@@ -291,3 +291,9 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 .pc-btn{align-self:flex-start;margin-top:12px}
 @media(max-width:600px){.pc{padding:0}.pc-body{padding:12px 12px 14px}.pc-hd{font-size:13px}.pc-btn{padding:8px 14px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.pc-ph img{transition:none}}
+
+/* v9: interactive marquee */
+.marquee{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.marquee.held{cursor:grabbing}
+.marquee .track{animation:none!important;will-change:transform}
+.marquee .bl{pointer-events:none}
